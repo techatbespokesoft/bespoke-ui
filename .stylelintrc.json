@@ -1,0 +1,10 @@
+{
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "selector-class-pattern": null,
+    "custom-property-pattern": null,
+    "color-hex-length": null,
+    "font-family-name-quotes": null,
+    "value-keyword-case": null
+  }
+}

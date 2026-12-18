@@ -1,0 +1,211 @@
+/* Bespoke UI components. Requires tokens.css. */
+.bui {
+  font-family: var(--bui-font);
+  color: var(--bui-text);
+  background: var(--bui-bg);
+  line-height: 1.5;
+}
+
+.bui :focus-visible {
+  outline: 2px solid var(--bui-focus);
+  outline-offset: 2px;
+}
+
+/* Button */
+.bui-btn {
+  display: inline-flex;
+  gap: var(--bui-space-2);
+  align-items: center;
+  padding: var(--bui-space-2) var(--bui-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--bui-radius-pill);
+  font: 600 var(--bui-text-sm) / 1.2 var(--bui-font);
+  cursor: pointer;
+  transition: transform var(--bui-dur) var(--bui-ease), background var(--bui-dur) var(--bui-ease);
+}
+
+.bui-btn:hover {
+  transform: translateY(-1px);
+}
+
+.bui-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.bui-btn--primary {
+  background: var(--bui-accent);
+  color: var(--bui-on-accent);
+}
+
+.bui-btn--secondary {
+  background: var(--bui-ink);
+  color: var(--bui-paper);
+}
+
+.bui-btn--ghost {
+  background: transparent;
+  color: var(--bui-text);
+  border-color: var(--bui-border);
+}
+
+/* Badge */
+.bui-badge {
+  display: inline-block;
+  padding: 2px var(--bui-space-3);
+  border-radius: var(--bui-radius-pill);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bui-n-100);
+  color: var(--bui-ink);
+}
+
+.bui-badge--ok {
+  background: #dff3ea;
+  color: var(--bui-ok);
+}
+
+.bui-badge--warn {
+  background: #fbeed8;
+  color: var(--bui-warn);
+}
+
+.bui-badge--danger {
+  background: #f9e1df;
+  color: var(--bui-danger);
+}
+
+/* Card */
+.bui-card {
+  min-width: 0;
+  padding: var(--bui-space-6);
+  border: 1px solid var(--bui-border);
+  border-radius: var(--bui-radius-card);
+  background: var(--bui-surface);
+  box-shadow: var(--bui-shadow);
+}
+
+/* Stat */
+.bui-stat {
+  display: grid;
+  gap: var(--bui-space-1);
+}
+
+.bui-stat__label {
+  font-size: var(--bui-text-sm);
+  color: var(--bui-text-muted);
+}
+
+.bui-stat__value {
+  font-size: var(--bui-text-xl);
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+}
+
+.bui-stat__delta {
+  font-size: var(--bui-text-sm);
+  font-weight: 600;
+}
+
+.bui-stat__delta[data-dir="up"] {
+  color: var(--bui-ok);
+}
+
+.bui-stat__delta[data-dir="down"] {
+  color: var(--bui-danger);
+}
+
+/* Form */
+.bui-field {
+  display: grid;
+  gap: var(--bui-space-1);
+  font-size: var(--bui-text-sm);
+}
+
+.bui-input {
+  padding: var(--bui-space-2) var(--bui-space-3);
+  border: 1px solid var(--bui-border);
+  border-radius: var(--bui-radius-control);
+  background: var(--bui-surface);
+  color: var(--bui-text);
+  font: inherit;
+}
+
+/* Table */
+.bui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--bui-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.bui-table th,
+.bui-table td {
+  padding: var(--bui-space-3);
+  border-bottom: 1px solid var(--bui-border);
+  text-align: left;
+}
+
+.bui-table th {
+  font-weight: 600;
+  color: var(--bui-text-muted);
+}
+
+.bui-table td.num,
+.bui-table th.num {
+  text-align: right;
+}
+
+/* Alert */
+.bui-alert {
+  padding: var(--bui-space-3) var(--bui-space-4);
+  border-left: 4px solid var(--bui-ink);
+  border-radius: var(--bui-radius-control);
+  background: var(--bui-n-100);
+  color: var(--bui-ink);
+}
+
+/* Tabs (styling for <bui-tabs>) */
+bui-tabs [role="tablist"] {
+  display: flex;
+  gap: var(--bui-space-4);
+  border-bottom: 1px solid var(--bui-border);
+}
+
+bui-tabs [role="tab"] {
+  padding: var(--bui-space-2) 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--bui-text-muted);
+  font: 500 var(--bui-text-sm) var(--bui-font);
+  cursor: pointer;
+}
+
+bui-tabs [role="tab"][aria-selected="true"] {
+  border-bottom-color: var(--bui-text);
+  color: var(--bui-text);
+}
+
+bui-tabs [role="tabpanel"] {
+  padding-top: var(--bui-space-4);
+}
+
+/* Sparkline (styling for <bui-sparkline>) */
+bui-sparkline svg {
+  display: block;
+  overflow: visible;
+}
+
+bui-sparkline path {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+}
+
+/* Wrap wide tables so they scroll instead of widening the page */
+.bui-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}

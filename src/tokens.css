@@ -1,0 +1,71 @@
+/* Bespoke Soft design tokens. Light theme by default, dark via [data-theme="dark"]. */
+:root {
+  /* Brand */
+  --bui-ink: #122728;
+  --bui-signal: #00ff5e;
+  --bui-paper: #ffffff;
+
+  /* Neutrals, tinted toward the ink */
+  --bui-n-50: #f4f7f7;
+  --bui-n-100: #e6eded;
+  --bui-n-200: #cbd7d7;
+  --bui-n-400: #8a9e9f;
+  --bui-n-600: #4f6465;
+  --bui-n-800: #243b3c;
+
+  /* Status (pills and alerts only) */
+  --bui-ok: #13795b;
+  --bui-warn: #9a5b00;
+  --bui-danger: #b3261e;
+
+  /* Semantic roles */
+  --bui-bg: var(--bui-n-50);
+  --bui-surface: var(--bui-paper);
+  --bui-text: var(--bui-ink);
+  --bui-text-muted: var(--bui-n-600);
+  --bui-border: var(--bui-n-200);
+  --bui-accent: var(--bui-signal);
+  --bui-on-accent: var(--bui-ink);
+  --bui-focus: var(--bui-ink);
+
+  /* Shape */
+  --bui-radius-pill: 2em;
+  --bui-radius-card: 16px;
+  --bui-radius-control: 10px;
+
+  /* Space, 4 px base */
+  --bui-space-1: 4px;
+  --bui-space-2: 8px;
+  --bui-space-3: 12px;
+  --bui-space-4: 16px;
+  --bui-space-6: 24px;
+  --bui-space-8: 32px;
+
+  /* Type */
+  --bui-font: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bui-text-sm: 0.875rem;
+  --bui-text-md: 1rem;
+  --bui-text-lg: 1.25rem;
+  --bui-text-xl: 2rem;
+
+  /* Elevation and motion */
+  --bui-shadow: 0 1px 2px rgb(18 39 40 / 6%), 0 8px 24px rgb(18 39 40 / 6%);
+  --bui-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --bui-dur: 160ms;
+}
+
+[data-theme="dark"] {
+  --bui-bg: #0b1a1b;
+  --bui-surface: var(--bui-ink);
+  --bui-text: #eef4f4;
+  --bui-text-muted: #9fb3b4;
+  --bui-border: #2a4445;
+  --bui-focus: var(--bui-signal);
+  --bui-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bui-dur: 0ms;
+  }
+}
