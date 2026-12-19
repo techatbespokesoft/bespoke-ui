@@ -8,11 +8,13 @@
     ".": "./src/bui.js",
     "./lib": "./src/lib.js",
     "./tokens.css": "./src/tokens.css",
-    "./components.css": "./src/components.css"
+    "./components.css": "./src/components.css",
+    "./tokens.json": "./dist/tokens.json"
   },
-  "files": ["src"],
+  "files": ["src", "dist"],
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "tokens": "node scripts/tokens.mjs",
     "lint": "eslint . && stylelint \"src/**/*.css\"",
     "test": "node --test"
   },

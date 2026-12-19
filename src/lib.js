@@ -40,6 +40,18 @@ export function resolveToken(tokens, name, depth = 0) {
   return m ? resolveToken(tokens, m[1], depth + 1) : v;
 }
 
+/**
+ * Light and dark token sets from tokens.css with every var() reference resolved.
+ * Dark starts from the light set, so tokens it does not override keep their light value.
+ */
+export function tokenSets(css) {
+  const light = parseTokens(css, ":root");
+  const dark = { ...light, ...parseTokens(css, '[data-theme="dark"]') };
+  const resolveAll = (tokens) =>
+    Object.fromEntries(Object.keys(tokens).map((k) => [k, resolveToken(tokens, k) ?? tokens[k]]));
+  return { light: resolveAll(light), dark: resolveAll(dark) };
+}
+
 /** Keep the finite numbers of a list, e.g. from a comma-separated attribute. */
 export function toNumbers(values) {
   return values.map(Number).filter((n) => Number.isFinite(n));
