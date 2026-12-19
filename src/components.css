@@ -132,6 +132,141 @@
   font: inherit;
 }
 
+/* Select: native <select class="bui-select"> with a chevron drawn in the text colour */
+.bui-select {
+  appearance: none;
+  min-width: 0;
+  padding: var(--bui-space-2) calc(var(--bui-space-3) + 20px) var(--bui-space-2) var(--bui-space-3);
+  border: 1px solid var(--bui-border-strong);
+  border-radius: var(--bui-radius-control);
+  background-color: var(--bui-surface);
+  background-image:
+    linear-gradient(45deg, transparent 50%, currentcolor 50%),
+    linear-gradient(135deg, currentcolor 50%, transparent 50%);
+  background-position:
+    right calc(var(--bui-space-3) + 5px) center,
+    right var(--bui-space-3) center;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--bui-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.bui-select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Checkbox and switch share the label wrapper */
+.bui-check {
+  display: inline-flex;
+  gap: var(--bui-space-2);
+  align-items: center;
+  font-size: var(--bui-text-sm);
+  cursor: pointer;
+}
+
+.bui-check:has(:disabled) {
+  cursor: not-allowed;
+}
+
+/* Checkbox: <input type="checkbox" class="bui-checkbox"> */
+.bui-checkbox {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  border: 1px solid var(--bui-border-strong);
+  border-radius: 5px;
+  background: var(--bui-surface);
+  cursor: inherit;
+  transition: background var(--bui-dur) var(--bui-ease), border-color var(--bui-dur) var(--bui-ease);
+}
+
+.bui-checkbox::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: var(--bui-on-accent);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform var(--bui-dur) var(--bui-ease);
+}
+
+.bui-checkbox:checked,
+.bui-checkbox:indeterminate {
+  border-color: var(--bui-on-accent);
+  background: var(--bui-accent);
+}
+
+.bui-checkbox:checked::before {
+  transform: scale(1);
+}
+
+.bui-checkbox:indeterminate::before {
+  height: 2px;
+  clip-path: none;
+  transform: scale(1);
+}
+
+/* Switch: <input type="checkbox" role="switch" class="bui-switch"> */
+.bui-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--bui-border-strong);
+  border-radius: var(--bui-radius-pill);
+  background: var(--bui-n-100);
+  cursor: inherit;
+  transition: background var(--bui-dur) var(--bui-ease), border-color var(--bui-dur) var(--bui-ease);
+}
+
+.bui-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bui-border-strong);
+  transition: transform var(--bui-dur) var(--bui-ease), background var(--bui-dur) var(--bui-ease);
+}
+
+.bui-switch:checked {
+  border-color: var(--bui-on-accent);
+  background: var(--bui-accent);
+}
+
+.bui-switch:checked::before {
+  background: var(--bui-on-accent);
+  transform: translateX(16px);
+}
+
+.bui-checkbox:disabled,
+.bui-switch:disabled {
+  opacity: 0.5;
+}
+
+/* Visible focus also outside a .bui root */
+.bui-select:focus-visible,
+.bui-checkbox:focus-visible,
+.bui-switch:focus-visible {
+  outline: 2px solid var(--bui-focus);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .bui-switch:not(:checked) {
+  background: var(--bui-bg);
+}
+
 /* Table */
 .bui-table {
   width: 100%;

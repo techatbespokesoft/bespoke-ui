@@ -35,3 +35,13 @@ test("status colours are readable on white", () => {
 test("signal green is not a text colour on paper", () => {
   assert.ok(contrastRatio(light["bui-signal"], light["bui-paper"]) < 3);
 });
+
+for (const [theme, tokens] of [["light", light], ["dark", dark]]) {
+  test(`${theme}: control borders meet 3:1 against surface and background`, () => {
+    const border = resolveToken(tokens, "bui-border-strong");
+    for (const bg of ["bui-surface", "bui-bg"]) {
+      const b = resolveToken(tokens, bg);
+      assert.ok(contrastRatio(border, b) >= 3, `${border} on ${b} = ${contrastRatio(border, b).toFixed(2)}`);
+    }
+  });
+}

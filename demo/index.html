@@ -60,6 +60,35 @@
     </section>
 
     <section class="bui-card">
+      <h2>Controls</h2>
+      <div class="row">
+        <label class="bui-field">Workspace
+          <select class="bui-select">
+            <option>Sample clinic</option>
+            <option>Sample retail</option>
+            <option>Sample travel</option>
+          </select>
+        </label>
+        <label class="bui-field">Period
+          <select class="bui-select" disabled>
+            <option>This month</option>
+          </select>
+        </label>
+      </div>
+      <div class="row" style="margin-top: var(--bui-space-4)">
+        <label class="bui-check"><input type="checkbox" class="bui-checkbox" checked> Meta</label>
+        <label class="bui-check"><input type="checkbox" class="bui-checkbox"> TikTok</label>
+        <label class="bui-check"><input type="checkbox" class="bui-checkbox" id="mixed"> Some campaigns</label>
+        <label class="bui-check"><input type="checkbox" class="bui-checkbox" disabled> Disabled</label>
+      </div>
+      <div class="row" style="margin-top: var(--bui-space-4)">
+        <label class="bui-check"><input type="checkbox" role="switch" class="bui-switch" checked> Daily brief</label>
+        <label class="bui-check"><input type="checkbox" role="switch" class="bui-switch"> Weekly digest</label>
+        <label class="bui-check"><input type="checkbox" role="switch" class="bui-switch" disabled> Disabled</label>
+      </div>
+    </section>
+
+    <section class="bui-card">
       <bui-tabs id="demo-tabs">
         <button data-tab>Table</button>
         <button data-tab>Form</button>
@@ -90,6 +119,7 @@
   <script type="module">
     import { define, toggleTheme } from "../src/bui.js";
     define();
+    document.getElementById("mixed").indeterminate = true;
     const saved = localStorage.getItem("bui-theme");
     if (saved) document.documentElement.dataset.theme = saved;
     document.getElementById("theme").addEventListener("click", () => toggleTheme());

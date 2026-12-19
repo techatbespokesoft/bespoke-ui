@@ -1,5 +1,7 @@
 /* Bespoke Soft design tokens. Light theme by default, dark via [data-theme="dark"]. */
 :root {
+  color-scheme: light;
+
   /* Brand */
   --bui-ink: #122728;
   --bui-signal: #00ff5e;
@@ -24,6 +26,7 @@
   --bui-text: var(--bui-ink);
   --bui-text-muted: var(--bui-n-600);
   --bui-border: var(--bui-n-200);
+  --bui-border-strong: #6f8586;
   --bui-accent: var(--bui-signal);
   --bui-on-accent: var(--bui-ink);
   --bui-focus: var(--bui-ink);
@@ -55,11 +58,14 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
+
   --bui-bg: #0b1a1b;
   --bui-surface: var(--bui-ink);
   --bui-text: #eef4f4;
   --bui-text-muted: #9fb3b4;
   --bui-border: #2a4445;
+  --bui-border-strong: #6b8889;
   --bui-focus: var(--bui-signal);
   --bui-shadow: 0 1px 2px rgb(0 0 0 / 30%);
 }

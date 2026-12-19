@@ -65,11 +65,25 @@ compact(2500000); // "2.5M"
 | `.bui-card` | Surface with border and soft shadow |
 | `.bui-stat` | Label, value, delta (`data-dir="up|down"`) |
 | `.bui-field`, `.bui-input` | Labelled form controls |
+| `.bui-select` | Native `select` with a theme-aware chevron |
+| `.bui-check` + `.bui-checkbox` | Label wrapper and native checkbox, checked and indeterminate states |
+| `.bui-switch` | Toggle on a native checkbox with `role="switch"` |
 | `.bui-table` | Numeric columns with `.num` |
 | `.bui-alert` | Inline notice |
 | `.bui-scroll` | Horizontal scroll wrapper for wide tables |
 | `<bui-tabs>` | Accessible tabs from `data-tab` / `data-panel` children, arrow keys |
 | `<bui-sparkline>` | SVG trend line from a `values` list |
+
+Controls keep native semantics and keyboard behaviour, have a visible focus ring in both themes and
+a border with at least 3:1 contrast:
+
+```html
+<label class="bui-field">Workspace
+  <select class="bui-select"><option>Sample clinic</option></select>
+</label>
+<label class="bui-check"><input type="checkbox" class="bui-checkbox" checked> Meta</label>
+<label class="bui-check"><input type="checkbox" role="switch" class="bui-switch"> Daily brief</label>
+```
 
 Dark theme: set `data-theme="dark"` on `<html>`, or call `toggleTheme()`.
 
