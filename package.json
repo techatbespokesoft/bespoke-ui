@@ -1,6 +1,6 @@
 {
   "name": "@bespoke/ui",
-  "version": "0.1.0",
+  "version": "1.4.0",
   "description": "Bespoke Soft design tokens, CSS components and web components",
   "type": "module",
   "license": "MIT",

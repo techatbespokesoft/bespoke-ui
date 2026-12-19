@@ -12,7 +12,7 @@ it always uses the ink colour. The test suite enforces WCAG AA contrast for ever
 ## Install
 
 ```bash
-npm install github:techatbespokesoft/bespoke-ui#v0.1.0
+npm install github:techatbespokesoft/bespoke-ui#v1.4.0
 ```
 
 Or copy `src/` into your project.
@@ -118,7 +118,5 @@ npm test       # contrast and helper tests
 
 ## Roadmap
 
-- Select, checkbox and toggle controls.
-- `<bui-chart>` for small bar and line charts built on the sparkline helper.
 - Token export to JSON for native and design-tool use.
-- Published npm package under `@bespoke/ui`.
+- Visual regression screenshots in CI.
