@@ -5,6 +5,18 @@ versioning.
 
 ## Unreleased
 
+## [1.5.0] - 2026-12-19
+
+### Added
+
+- `dist/tokens.json` with the light and dark token sets and every `var()` reference resolved, built
+  by `npm run tokens` and exported as `@bespoke/ui/tokens.json`. A test keeps it in step with
+  `tokens.css`.
+- `tokenSets` helper in `lib.js`.
+- Visual regression screenshots in CI: `npm run screenshots` captures the demo at 390 and 1440 px
+  in light and dark, fails on console errors or horizontal overflow, and CI uploads the PNGs as an
+  artifact.
+
 ## [1.4.0] - 2026-12-19
 
 ### Added

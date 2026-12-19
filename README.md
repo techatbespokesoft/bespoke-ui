@@ -12,7 +12,7 @@ it always uses the ink colour. The test suite enforces WCAG AA contrast for ever
 ## Install
 
 ```bash
-npm install github:techatbespokesoft/bespoke-ui#v1.4.0
+npm install github:techatbespokesoft/bespoke-ui#v1.5.0
 ```
 
 Or copy `src/` into your project.
@@ -100,6 +100,20 @@ fires a `bui-point` event:
 
 Dark theme: set `data-theme="dark"` on `<html>`, or call `toggleTheme()`.
 
+## Tokens as JSON
+
+`dist/tokens.json` holds the light and dark token sets with every `var()` reference resolved, for
+native apps, design tools and scripts. Token names drop the leading `--`. The dark set includes
+the tokens it inherits from light.
+
+```js
+import tokens from "@bespoke/ui/tokens.json" with { type: "json" };
+tokens.dark["bui-surface"]; // "#122728"
+```
+
+The file is committed, so it can also be fetched from a release tag. After changing
+`src/tokens.css`, run `npm run tokens`; the tests fail while the JSON is out of date.
+
 ## Demo
 
 ```bash
@@ -113,10 +127,24 @@ Open `http://localhost:4173/`.
 
 ```bash
 npm run lint   # eslint + stylelint
-npm test       # contrast and helper tests
+npm test       # contrast, helper and token export tests
+npm run tokens # rebuild dist/tokens.json
 ```
+
+### Screenshots
+
+```bash
+npx playwright install chromium   # once
+npm run screenshots               # or: node scripts/screenshots.mjs <dir>
+```
+
+Starts the demo and saves `demo-390-light.png`, `demo-390-dark.png`, `demo-1440-light.png` and
+`demo-1440-dark.png` to `screenshots/` (gitignored). The run fails on console or page errors,
+failed requests and horizontal overflow. If the web font cannot load, the system font is used and
+the run still passes. CI runs it on every push and pull request and uploads the images as the
+`demo-screenshots` artifact.
 
 ## Roadmap
 
-- Token export to JSON for native and design-tool use.
-- Visual regression screenshots in CI.
+- `<bui-table>` with sortable columns and `aria-sort`.
+- Right-to-left layout support for components and charts.
