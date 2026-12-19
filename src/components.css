@@ -339,6 +339,75 @@ bui-sparkline path {
   stroke-width: 1.5;
 }
 
+/* Chart (styling for <bui-chart>) */
+bui-chart {
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+
+bui-chart svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  border-radius: 4px;
+}
+
+.bui-chart__grid line {
+  stroke: var(--bui-border);
+  stroke-width: 1;
+}
+
+.bui-chart__axis text {
+  fill: var(--bui-text-muted);
+  font: 400 0.75rem var(--bui-font);
+  font-variant-numeric: tabular-nums;
+}
+
+.bui-chart__bar {
+  fill: var(--bui-text);
+  transition: fill var(--bui-dur) var(--bui-ease);
+}
+
+.bui-chart__bar.is-active {
+  fill: var(--bui-accent);
+  stroke: var(--bui-text);
+  stroke-width: 1;
+}
+
+.bui-chart__line {
+  fill: none;
+  stroke: var(--bui-text);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.bui-chart__dot {
+  fill: var(--bui-accent);
+  stroke: var(--bui-text);
+  stroke-width: 1.5;
+}
+
+.bui-chart__tip {
+  position: absolute;
+  z-index: 1;
+  padding: var(--bui-space-1) var(--bui-space-2);
+  border-radius: var(--bui-radius-control);
+  background: var(--bui-text);
+  color: var(--bui-surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.bui-chart__tip[hidden] {
+  display: none;
+}
+
 /* Wrap wide tables so they scroll instead of widening the page */
 .bui-scroll {
   max-width: 100%;

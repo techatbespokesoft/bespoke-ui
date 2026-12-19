@@ -40,22 +40,83 @@ export function resolveToken(tokens, name, depth = 0) {
   return m ? resolveToken(tokens, m[1], depth + 1) : v;
 }
 
-/** SVG path for a sparkline of `values` in a width x height box. */
-export function sparklinePath(values, width = 120, height = 32, pad = 2) {
-  const nums = values.map(Number).filter((n) => Number.isFinite(n));
-  if (nums.length === 0) return "";
-  if (nums.length === 1) return `M${pad},${height / 2}H${width - pad}`;
-  const min = Math.min(...nums);
-  const max = Math.max(...nums);
+/** Keep the finite numbers of a list, e.g. from a comma-separated attribute. */
+export function toNumbers(values) {
+  return values.map(Number).filter((n) => Number.isFinite(n));
+}
+
+/**
+ * Points of a line through `values` in a width x height box. The y range is
+ * `domain` ({ min, max }) when given, else the data range.
+ */
+export function linePoints(values, width = 120, height = 32, pad = 2, domain) {
+  const nums = toNumbers(values);
+  if (nums.length === 0) return [];
+  const min = domain ? domain.min : Math.min(...nums);
+  const max = domain ? domain.max : Math.max(...nums);
   const span = max - min || 1;
-  const stepX = (width - pad * 2) / (nums.length - 1);
-  return nums
-    .map((n, i) => {
-      const x = pad + i * stepX;
-      const y = height - pad - ((n - min) / span) * (height - pad * 2);
-      return `${i ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join("");
+  const stepX = nums.length > 1 ? (width - pad * 2) / (nums.length - 1) : 0;
+  return nums.map((n, i) => ({
+    x: nums.length > 1 ? pad + i * stepX : width / 2,
+    y: height - pad - ((n - min) / span) * (height - pad * 2),
+    value: n,
+  }));
+}
+
+/** SVG path for a sparkline of `values` in a width x height box, optional fixed y `domain`. */
+export function sparklinePath(values, width = 120, height = 32, pad = 2, domain) {
+  const pts = linePoints(values, width, height, pad, domain);
+  if (pts.length === 0) return "";
+  if (pts.length === 1) {
+    const y = domain ? pts[0].y : height / 2;
+    return `M${pad},${y}H${width - pad}`;
+  }
+  return pts.map((p, i) => `${i ? "L" : "M"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join("");
+}
+
+/**
+ * Round axis ticks covering [min, max] with steps of 1, 2 or 5 times a power of ten.
+ * niceTicks(0, 87) -> [0, 20, 40, 60, 80, 100]
+ */
+export function niceTicks(min, max, count = 4) {
+  if (!Number.isFinite(min) || !Number.isFinite(max)) return [];
+  if (min > max) [min, max] = [max, min];
+  if (min === max) {
+    if (min === 0) return [0, 1];
+    [min, max] = [Math.min(0, min), Math.max(0, max)];
+  }
+  const raw = (max - min) / Math.max(1, count);
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const norm = raw / mag;
+  const step = (norm >= Math.SQRT2 * 5 ? 10 : norm >= Math.sqrt(10) ? 5 : norm >= Math.SQRT2 ? 2 : 1) * mag;
+  const decimals = Math.max(0, -Math.floor(Math.log10(step)));
+  const start = Math.floor(min / step + 1e-9);
+  const end = Math.ceil(max / step - 1e-9);
+  const ticks = [];
+  for (let i = start; i <= end; i++) ticks.push(Number((i * step).toFixed(decimals)));
+  return ticks;
+}
+
+/**
+ * Bar rectangles for `values` in a width x height box. Bars grow from zero (or the
+ * nearest domain edge), so negative values hang below the baseline. `gap` is the
+ * share of each slot left empty. Non-numeric values give a zero-height bar.
+ */
+export function barGeometry(values, width, height, { gap = 0.25, domain } = {}) {
+  const nums = values.map((v) => (v === "" || v === null ? NaN : Number(v)));
+  const finite = nums.filter((n) => Number.isFinite(n));
+  if (nums.length === 0) return [];
+  const min = domain ? domain.min : Math.min(0, ...finite);
+  const max = domain ? domain.max : Math.max(0, ...finite);
+  const span = max - min || 1;
+  const yOf = (n) => height - ((n - min) / span) * height;
+  const y0 = yOf(Math.min(max, Math.max(min, 0)));
+  const slot = width / nums.length;
+  const w = slot * (1 - gap);
+  return nums.map((n, i) => {
+    const y = Number.isFinite(n) ? yOf(Math.min(max, Math.max(min, n))) : y0;
+    return { x: i * slot + (slot - w) / 2, y: Math.min(y, y0), width: w, height: Math.abs(y - y0), value: n };
+  });
 }
 
 /** Format a number compactly: 1234 -> "1.2K", 2500000 -> "2.5M". */

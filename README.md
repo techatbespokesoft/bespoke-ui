@@ -1,6 +1,6 @@
 # bespoke-ui
 
-Design tokens, CSS components and two small web components in the Bespoke Soft brand. No framework,
+Design tokens, CSS components and three small web components in the Bespoke Soft brand. No framework,
 no build step. Works in any HTML page, React, Vue or server-rendered templates.
 
 ## Purpose
@@ -51,9 +51,11 @@ The tokens use Space Grotesk and fall back to the system font. Load it yourself,
 Helpers are importable without a DOM:
 
 ```js
-import { contrastRatio, sparklinePath, compact } from "@bespoke/ui/lib";
+import { contrastRatio, sparklinePath, niceTicks, barGeometry, compact } from "@bespoke/ui/lib";
 contrastRatio("#122728", "#00ff5e"); // 11.5
 compact(2500000); // "2.5M"
+niceTicks(0, 87); // [0, 20, 40, 60, 80, 100]
+barGeometry([10, 5], 200, 100); // [{ x, y, width, height, value }, ...]
 ```
 
 ## Components
@@ -73,6 +75,7 @@ compact(2500000); // "2.5M"
 | `.bui-scroll` | Horizontal scroll wrapper for wide tables |
 | `<bui-tabs>` | Accessible tabs from `data-tab` / `data-panel` children, arrow keys |
 | `<bui-sparkline>` | SVG trend line from a `values` list |
+| `<bui-chart>` | Small bar or line chart with axis labels and a tooltip |
 
 Controls keep native semantics and keyboard behaviour, have a visible focus ring in both themes and
 a border with at least 3:1 contrast:
@@ -83,6 +86,16 @@ a border with at least 3:1 contrast:
 </label>
 <label class="bui-check"><input type="checkbox" class="bui-checkbox" checked> Meta</label>
 <label class="bui-check"><input type="checkbox" role="switch" class="bui-switch"> Daily brief</label>
+```
+
+`<bui-chart>` fills the width of its container. `type` is `bar` (default) or `line`, `values` and
+`labels` are comma-separated, `label` names the chart for screen readers and `height` defaults to 180.
+Hover or focus the chart to see a tooltip; arrow keys, Home and End move between points and each move
+fires a `bui-point` event:
+
+```html
+<bui-chart type="bar" values="48.2,31.5,18.9" labels="Meta,TikTok,Google" label="Spend by platform"></bui-chart>
+<bui-chart type="line" values="820,910,870,1040" labels="1 Dec,2 Dec,3 Dec,4 Dec" label="Daily clicks"></bui-chart>
 ```
 
 Dark theme: set `data-theme="dark"` on `<html>`, or call `toggleTheme()`.
