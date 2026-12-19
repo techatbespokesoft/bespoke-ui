@@ -15,6 +15,7 @@
   "scripts": {
     "start": "node scripts/serve.mjs",
     "tokens": "node scripts/tokens.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
     "lint": "eslint . && stylelint \"src/**/*.css\"",
     "test": "node --test"
   },
@@ -22,6 +23,7 @@
     "@eslint/js": "^9.17.0",
     "eslint": "^9.17.0",
     "globals": "^15.14.0",
+    "playwright": "1.63.0",
     "stylelint": "^16.12.0",
     "stylelint-config-standard": "^36.0.1"
   }
