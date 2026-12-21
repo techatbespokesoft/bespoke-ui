@@ -5,6 +5,24 @@ versioning.
 
 ## Unreleased
 
+## [1.6.0] - 2026-12-21
+
+### Added
+
+- `<bui-table>` web component that enhances a native table with sortable columns. Header cells
+  become buttons that toggle ascending and descending on click, Enter or Space, `aria-sort` is set
+  on the active column and `none` on the others, and each sort fires a `bui-sort` event. Columns are
+  detected as number, date or text; `data-type`, `data-sortable="false"` and per-cell
+  `data-sort-value` override it, and the `locale` attribute reads formats such as `1.234,5`. Without
+  JavaScript it stays a plain table.
+- `.bui-table--zebra` and `.bui-table--sticky` modifiers for any `.bui-table`.
+- Helpers `numberSeparators`, `parseNumber`, `parseDate`, `detectType`, `sortKey`, `compareKeys`,
+  `stableSort`, `nextDirection` and `sortOrder` in `lib.js`.
+
+### Changed
+
+- Numeric and date cells and badges inside `.bui-table` no longer wrap.
+
 ## [1.5.0] - 2026-12-19
 
 ### Added
