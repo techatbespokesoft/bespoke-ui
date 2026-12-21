@@ -135,3 +135,106 @@ export function barGeometry(values, width, height, { gap = 0.25, domain } = {}) 
 export function compact(n, locale = "en") {
   return new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 1 }).format(n);
 }
+
+/** Group and decimal separators of a locale, e.g. { group: ",", decimal: "." } for "en". */
+export function numberSeparators(locale = "en") {
+  const parts = new Intl.NumberFormat(locale).formatToParts(12345.6);
+  return {
+    group: parts.find((p) => p.type === "group")?.value ?? ",",
+    decimal: parts.find((p) => p.type === "decimal")?.value ?? ".",
+  };
+}
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Read a number written for `locale`: "1,234.5" in "en", "1.234,5" in "vi" or "de".
+ * Currency signs, units, percent signs and spaces are ignored; a leading minus,
+ * the Unicode minus or (parentheses) make it negative. Returns NaN without digits.
+ */
+export function parseNumber(text, locale = "en") {
+  if (typeof text === "number") return text;
+  let s = String(text ?? "").replace(/[\s\u00a0\u202f]/g, "");
+  if (!/\d/.test(s)) return NaN;
+  const negative = /^\(.*\)$/.test(s) || /^[^\d]*[-\u2212]/.test(s);
+  const { group, decimal } = numberSeparators(locale);
+  if (group.trim()) s = s.replace(new RegExp(escapeRe(group), "g"), "");
+  s = s.replace(new RegExp(escapeRe(decimal), "g"), ".");
+  const m = /\d*\.?\d+(?:e[-+]?\d+)?/i.exec(s);
+  if (!m) return NaN;
+  const n = Number(m[0]);
+  return negative ? -n : n;
+}
+
+/**
+ * Read a date as a timestamp. ISO dates ("2026-12-01", with optional time) always parse;
+ * other formats ("1 Dec 2026") only when `loose` is set. Returns NaN otherwise.
+ */
+export function parseDate(text, loose = false) {
+  const s = String(text ?? "").trim();
+  if (!s) return NaN;
+  if (/^\d{4}-\d{2}-\d{2}(?:[T ][\d:.]+(?:Z|[+-]\d{2}:?\d{2})?)?$/.test(s)) return Date.parse(s.replace(" ", "T"));
+  return loose && /[a-z]/i.test(s) && /\d/.test(s) ? Date.parse(s) : NaN;
+}
+
+/**
+ * Column type from its cell values: "number" when every non-empty value is a number
+ * (after stripping units), "date" when every one is an ISO date, else "text".
+ */
+export function detectType(values, locale = "en") {
+  const filled = values.map((v) => String(v ?? "").trim()).filter(Boolean);
+  if (filled.length === 0) return "text";
+  if (filled.every((v) => Number.isFinite(parseDate(v)))) return "date";
+  if (filled.every((v) => /^[^\p{L}]*\d[^\p{L}]*$/u.test(v) && Number.isFinite(parseNumber(v, locale)))) return "number";
+  return "text";
+}
+
+/** Sort key of one cell for a column type: a number (NaN when empty or unreadable) or the trimmed text. */
+export function sortKey(text, type = "text", locale = "en") {
+  if (type === "number") return parseNumber(text, locale);
+  if (type === "date") return parseDate(text, true);
+  return String(text ?? "").trim();
+}
+
+/**
+ * Compare two sort keys of one type in ascending order. Text uses a locale collator
+ * with numeric ordering ("Item 2" before "Item 10"). Empty or unreadable keys
+ * compare as equal here; sortOrder keeps them last.
+ */
+export function compareKeys(a, b, type = "text", locale = "en") {
+  if (type === "text") return new Intl.Collator(locale, { numeric: true, sensitivity: "base" }).compare(a, b);
+  return a === b ? 0 : a < b ? -1 : 1;
+}
+
+/** Stable sort: returns a new array, items that compare equal keep their order. */
+export function stableSort(items, compare) {
+  return items
+    .map((item, index) => ({ item, index }))
+    .sort((x, y) => compare(x.item, y.item) || x.index - y.index)
+    .map((x) => x.item);
+}
+
+/** Next aria-sort value when a column header is activated: ascending first, then it toggles. */
+export function nextDirection(current) {
+  return current === "ascending" ? "descending" : "ascending";
+}
+
+/**
+ * Row order for a column of cell `values`: the indexes sorted by `type` in `direction`
+ * ("ascending" or "descending"). Stable, and empty or unreadable values stay last
+ * in both directions.
+ */
+export function sortOrder(values, { type = "text", direction = "ascending", locale = "en" } = {}) {
+  const keys = values.map((v) => sortKey(v, type, locale));
+  const missing = (k) => (type === "text" ? k === "" : !Number.isFinite(k));
+  const sign = direction === "descending" ? -1 : 1;
+  const collator = type === "text" ? new Intl.Collator(locale, { numeric: true, sensitivity: "base" }) : null;
+  return stableSort(
+    keys.map((_, i) => i),
+    (i, j) => {
+      const [a, b] = [keys[i], keys[j]];
+      if (missing(a) || missing(b)) return Number(missing(a)) - Number(missing(b));
+      return sign * (collator ? collator.compare(a, b) : compareKeys(a, b, type));
+    },
+  );
+}

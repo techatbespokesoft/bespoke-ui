@@ -15,6 +15,7 @@
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--bui-space-4); }
     .charts { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
     h1 { font-size: var(--bui-text-xl); font-weight: 600; margin: 0; }
+    .bui-table a { color: var(--bui-text); }
     h2 { font-size: var(--bui-text-lg); font-weight: 600; margin: 0 0 var(--bui-space-3); }
   </style>
 </head>
@@ -69,6 +70,28 @@
         <h2>Daily clicks</h2>
         <bui-chart type="line" values="820,910,870,1040,990,1180,1260,1210,1340,1295,1420,1510,1480,1630" labels="1 Dec,2 Dec,3 Dec,4 Dec,5 Dec,6 Dec,7 Dec,8 Dec,9 Dec,10 Dec,11 Dec,12 Dec,13 Dec,14 Dec" label="Daily clicks, first half of December"></bui-chart>
       </div>
+    </section>
+
+    <section class="bui-card" id="sortable">
+      <h2>Sortable table</h2>
+      <bui-table locale="en" id="demo-table">
+        <div class="bui-scroll" style="max-height: 320px">
+          <table class="bui-table bui-table--zebra bui-table--sticky">
+            <thead><tr><th>Campaign</th><th>Status</th><th data-type="date">Start</th><th aria-sort="descending">Spend</th><th>CTR</th><th>Conversions</th><th data-sortable="false">Report</th></tr></thead>
+            <tbody>
+              <tr><td>Spring launch</td><td data-sort-value="1"><span class="bui-badge bui-badge--ok">On track</span></td><td>2026-11-03</td><td>42,100,000</td><td>1.8%</td><td>1,284</td><td><a href="#sortable">Open</a></td></tr>
+              <tr><td>Always-on search</td><td data-sort-value="2"><span class="bui-badge bui-badge--warn">Watch</span></td><td>2026-10-15</td><td>18,750,000</td><td>4.2%</td><td>3,910</td><td><a href="#sortable">Open</a></td></tr>
+              <tr><td>Creator wave 2</td><td data-sort-value="3"><span class="bui-badge bui-badge--danger">Over budget</span></td><td>2026-11-20</td><td>63,600,000</td><td>0.9%</td><td>842</td><td><a href="#sortable">Open</a></td></tr>
+              <tr><td>Weekend flash sale</td><td data-sort-value="1"><span class="bui-badge bui-badge--ok">On track</span></td><td>2026-12-05</td><td>9,400,000</td><td>2.6%</td><td>1,105</td><td><a href="#sortable">Open</a></td></tr>
+              <tr><td>Brand video, 15s</td><td data-sort-value="2"><span class="bui-badge bui-badge--warn">Watch</span></td><td>2026-09-28</td><td>27,300,500</td><td>0.6%</td><td></td><td><a href="#sortable">Open</a></td></tr>
+              <tr><td>Retargeting, cart</td><td data-sort-value="1"><span class="bui-badge bui-badge--ok">On track</span></td><td>2026-12-01</td><td>6,850,000</td><td>3.4%</td><td>2,317</td><td><a href="#sortable">Open</a></td></tr>
+              <tr><td>Store opening, north</td><td data-sort-value="3"><span class="bui-badge bui-badge--danger">Over budget</span></td><td>2026-11-11</td><td>31,020,000</td><td>1.1%</td><td>690</td><td><a href="#sortable">Open</a></td></tr>
+              <tr><td>Holiday gift guide</td><td data-sort-value="1"><span class="bui-badge bui-badge--ok">On track</span></td><td>2026-12-12</td><td>14,480,000</td><td>2.1%</td><td>1,476</td><td><a href="#sortable">Open</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </bui-table>
+      <p class="bui-stat__label" id="sort-status" role="status">Sorted by Spend, descending.</p>
     </section>
 
     <section class="bui-card">
@@ -135,6 +158,9 @@
     const saved = localStorage.getItem("bui-theme");
     if (saved) document.documentElement.dataset.theme = saved;
     document.getElementById("theme").addEventListener("click", () => toggleTheme());
+    document.getElementById("demo-table").addEventListener("bui-sort", (e) => {
+      document.getElementById("sort-status").textContent = `Sorted by ${e.detail.label}, ${e.detail.direction}.`;
+    });
   </script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-// Bespoke UI web components: <bui-tabs>, <bui-sparkline> and <bui-chart>, plus a theme toggle helper.
-import { sparklinePath, linePoints, niceTicks, barGeometry, compact } from "./lib.js";
+// Bespoke UI web components: <bui-tabs>, <bui-sparkline>, <bui-chart> and <bui-table>, plus a theme toggle helper.
+import { sparklinePath, linePoints, niceTicks, barGeometry, compact, detectType, nextDirection, sortOrder } from "./lib.js";
 
 export * from "./lib.js";
 
@@ -245,6 +245,83 @@ export class BuiChart extends HTMLElement {
   }
 }
 
+const cellValue = (cell) => (cell ? (cell.dataset.sortValue ?? cell.textContent) : "");
+
+/**
+ * <bui-table locale="en"><table class="bui-table">...</table></bui-table>
+ * Enhances a native table: header cells become sort buttons with aria-sort. Without
+ * JavaScript it stays a plain table. Per column, `data-type="number|date|text"` on the
+ * th overrides detection and `data-sortable="false"` opts out; per cell,
+ * `data-sort-value` overrides the text. A th with aria-sort="ascending|descending"
+ * in the markup is applied on load. Each sort fires `bui-sort`.
+ */
+export class BuiTable extends HTMLElement {
+  connectedCallback() {
+    const table = this.querySelector("table");
+    if (!table || this._table === table) return;
+    this._table = table;
+    const row = table.tHead?.rows[table.tHead.rows.length - 1];
+    if (!row) return;
+    this._headers = [...row.cells];
+    let initial = null;
+    this._headers.forEach((th, index) => {
+      if (th.dataset.sortable === "false") return;
+      const type = th.dataset.type || detectType(this._values(index), this.locale);
+      th.dataset.type = type;
+      // Right-align columns that read as numbers, not ones sorted by hidden numeric values
+      const cells = [...table.tBodies].flatMap((body) => [...body.rows].map((r) => r.cells[index]));
+      if (type === "number" && detectType(cells.map((c) => c?.textContent ?? ""), this.locale) === "number") {
+        th.classList.add("num");
+        for (const c of cells) c?.classList.add("num");
+      }
+      if (type === "date") for (const c of cells) c?.classList.add("date");
+      const preset = th.getAttribute("aria-sort");
+      if (preset === "ascending" || preset === "descending") initial = { index, direction: preset };
+      th.setAttribute("aria-sort", "none");
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "bui-table__sort";
+      button.append(...th.childNodes);
+      const dir = document.createElement("span");
+      dir.className = "bui-table__dir";
+      dir.setAttribute("aria-hidden", "true");
+      button.append(dir);
+      button.addEventListener("click", () => this.sort(index));
+      th.append(button);
+    });
+    if (initial) this.sort(initial.index, initial.direction, false);
+  }
+
+  get locale() {
+    return this.getAttribute("locale") || this.dataset.locale || this.closest("[lang]")?.lang || "en";
+  }
+
+  _values(index) {
+    return [...this._table.tBodies].flatMap((body) => [...body.rows].map((r) => cellValue(r.cells[index])));
+  }
+
+  /** Sort by column `index`. Without a direction the column toggles, starting ascending. */
+  sort(index, direction, notify = true) {
+    const th = this._headers?.[index];
+    if (!th || th.dataset.sortable === "false") return;
+    const dir = direction || nextDirection(th.getAttribute("aria-sort"));
+    const type = th.dataset.type || "text";
+    const locale = this.locale;
+    for (const body of this._table.tBodies) {
+      const rows = [...body.rows];
+      const values = rows.map((r) => cellValue(r.cells[index]));
+      body.append(...sortOrder(values, { type, direction: dir, locale }).map((i) => rows[i]));
+    }
+    this._headers.forEach((h) => {
+      if (h.dataset.sortable !== "false") h.setAttribute("aria-sort", h === th ? dir : "none");
+    });
+    if (notify) {
+      const label = th.textContent.trim();
+      this.dispatchEvent(new CustomEvent("bui-sort", { detail: { index, label, direction: dir, type } }));
+    }
+  }
+}
+
 /** Toggle light/dark on a root element and remember the choice. */
 export function toggleTheme(root = document.documentElement, storage = window.localStorage) {
   const next = root.dataset.theme === "dark" ? "light" : "dark";
@@ -257,4 +334,5 @@ export function define() {
   if (!customElements.get("bui-tabs")) customElements.define("bui-tabs", BuiTabs);
   if (!customElements.get("bui-sparkline")) customElements.define("bui-sparkline", BuiSparkline);
   if (!customElements.get("bui-chart")) customElements.define("bui-chart", BuiChart);
+  if (!customElements.get("bui-table")) customElements.define("bui-table", BuiTable);
 }

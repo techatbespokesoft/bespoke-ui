@@ -292,6 +292,99 @@
   text-align: right;
 }
 
+.bui-table td.num,
+.bui-table td.date,
+.bui-table .bui-badge {
+  white-space: nowrap;
+}
+
+/* Zebra rows and sticky header, for any .bui-table */
+.bui-table--zebra tbody tr:nth-child(even) {
+  background: var(--bui-bg);
+}
+
+.bui-table--sticky thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--bui-surface);
+  box-shadow: inset 0 -1px 0 var(--bui-border);
+}
+
+/* Sortable table (styling for <bui-table>) */
+bui-table {
+  display: block;
+  min-width: 0;
+}
+
+bui-table th[aria-sort] {
+  padding: 0;
+}
+
+.bui-table__sort {
+  display: inline-flex;
+  gap: var(--bui-space-1);
+  align-items: center;
+  width: 100%;
+  padding: var(--bui-space-3);
+  border: 0;
+  border-radius: var(--bui-radius-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bui-table__sort:hover,
+bui-table th[aria-sort="ascending"],
+bui-table th[aria-sort="descending"] {
+  color: var(--bui-text);
+}
+
+.bui-table__sort:focus-visible {
+  outline: 2px solid var(--bui-focus);
+  outline-offset: -2px;
+}
+
+th.num .bui-table__sort {
+  justify-content: flex-end;
+}
+
+/* Direction mark: two faint chevrons, the active one solid */
+.bui-table__dir {
+  display: inline-grid;
+  gap: 2px;
+  flex: none;
+}
+
+.bui-table__dir::before,
+.bui-table__dir::after {
+  content: "";
+  border-right: 4px solid transparent;
+  border-left: 4px solid transparent;
+  opacity: 0.35;
+}
+
+.bui-table__dir::before {
+  border-bottom: 4px solid currentcolor;
+}
+
+.bui-table__dir::after {
+  border-top: 4px solid currentcolor;
+}
+
+th[aria-sort="ascending"] .bui-table__dir::before,
+th[aria-sort="descending"] .bui-table__dir::after {
+  opacity: 1;
+}
+
+th[aria-sort="ascending"] .bui-table__dir::after,
+th[aria-sort="descending"] .bui-table__dir::before {
+  opacity: 0;
+}
+
 /* Alert */
 .bui-alert {
   padding: var(--bui-space-3) var(--bui-space-4);
